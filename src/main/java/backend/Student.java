@@ -32,6 +32,13 @@ public class Student extends Person{
         this.major = major;
     }
 
+    public Student(String pName, String username, String password, Integer studentID, String netID, String major) {
+        super(pName, username, password);
+        this.studentID = studentID;
+        this.netID = netID;
+        this.major = major;
+    }
+
     public Integer getStudentID() {
         return studentID;
     }

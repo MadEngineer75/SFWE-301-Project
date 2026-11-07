@@ -12,6 +12,11 @@ public class UniversityStaff extends Person {
         this.staffID = staffID;
     }
 
+    UniversityStaff(String name, String username, String password, Integer staffID) {
+        super(name, username, password);
+        this.staffID = staffID;
+    }
+
     public Integer getStaffID() {
         return staffID;
     }
