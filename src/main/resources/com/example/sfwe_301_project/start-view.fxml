@@ -11,7 +11,7 @@
       <Screen fx:factory="getPrimary" fx:id="screen" />
    </fx:define>
    <top>
-      <Label contentDisplay="CENTER" text="Welcome to the Univerisity of Arizona Miniverse!" BorderPane.alignment="CENTER">
+      <Label contentDisplay="CENTER" text="Welcome to the Univerisity of Arizona Scholarship Miniverse!" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets bottom="10.0" left="10.0" right="10.0" top="20.0" />
          </BorderPane.margin>
