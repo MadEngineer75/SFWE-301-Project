@@ -12,6 +12,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+import frontend.StudentApplicationForm;
+import javafx.scene.control.SplitPane;
+
 public class HelloController {
     @FXML
     private Button loginButton;
@@ -26,8 +29,16 @@ public class HelloController {
         Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
 
         // 3. Set the new Scene on the Stage
-        Scene scene = new Scene(root);
+        Scene scene = new Scene(root, 850, 650);
         stage.setScene(scene);
+        stage.sizeToScene();
         stage.show();
+    }
+
+    @FXML
+    private void onApplicationsButtonClick(ActionEvent event) {
+        SplitPane content = (SplitPane) ((Node) event.getSource())
+                .getScene().lookup("#studentContent");
+        content.getItems().set(1, new StudentApplicationForm().buildView());
     }
 }

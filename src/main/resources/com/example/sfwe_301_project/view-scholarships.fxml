@@ -3,19 +3,33 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<TitledPane alignment="CENTER" collapsible="false" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" text="Scholarship Minivers" textAlignment="CENTER" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<TitledPane alignment="CENTER" collapsible="false"
+            prefHeight="400.0" prefWidth="600.0"
+            text="Scholarship Minivers"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.sfwe_301_project.HelloController">
    <content>
-      <SplitPane dividerPositions="0.27439839572192515" prefHeight="200.0" prefWidth="200.0">
+      <SplitPane fx:id="studentContent" dividerPositions="0.2744">
          <items>
-            <VBox prefHeight="200.0" prefWidth="100.0">
+            <VBox prefWidth="100.0">
                <children>
-                  <Button fx:id="dashboardButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="242.0" style="-fx-background-color: transparent; -fx-text-fill: black;" styleClass=":hover" text="Dashboard" />
-                  <Button fx:id="scholarshipsButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="242.0" style="-fx-background-color: transparent; -fx-text-fill: black;" styleClass=":hover" text="Scholarships" />
-                  <Button fx:id="applicationsButton" layoutX="10.0" layoutY="36.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="242.0" style="-fx-background-color: transparent; -fx-text-fill: black;" styleClass=":hover" text="Applications" />
-                  <Button fx:id="awardsButton" layoutX="10.0" layoutY="63.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="242.0" style="-fx-background-color: transparent; -fx-text-fill: black;" styleClass=":hover" text="Awards" />
+                  <Button fx:id="dashboardButton" text="Dashboard"
+                          prefWidth="242.0"
+                          style="-fx-background-color: transparent; -fx-text-fill: black;" />
+                  <Button fx:id="scholarshipsButton" text="Scholarships"
+                          prefWidth="242.0"
+                          style="-fx-background-color: transparent; -fx-text-fill: black;" />
+                  <Button fx:id="applicationsButton" text="Applications"
+                          onAction="#onApplicationsButtonClick"
+                          prefWidth="242.0"
+                          style="-fx-background-color: transparent; -fx-text-fill: black;" />
+                  <Button fx:id="awardsButton" text="Awards"
+                          prefWidth="242.0"
+                          style="-fx-background-color: transparent; -fx-text-fill: black;" />
                </children>
             </VBox>
-            <ListView prefHeight="200.0" prefWidth="200.0" />
+            <ListView />
          </items>
       </SplitPane>
    </content>

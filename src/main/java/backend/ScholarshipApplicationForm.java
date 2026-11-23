@@ -1,12 +1,18 @@
 package backend;
 
 import java.util.ArrayList;
+import java.io.File;
 
 public class ScholarshipApplicationForm {
     private Student student;
     private String goalDescription = null;
     private ArrayList<String> achievements = new ArrayList<>();
     private Integer studentIncome = null;
+    private ArrayList<File> supportingDocuments = new ArrayList<>();
+
+    public void setSupportingDocuments(ArrayList<File> files) {
+        supportingDocuments = new ArrayList<>(files);
+    }
 
     public ScholarshipApplicationForm(Student student) {
         this.student = student;
