@@ -15,6 +15,9 @@ import java.util.List;
 import javafx.stage.FileChooser;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.Priority;
+import javafx.geometry.Insets;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 
 
 public class StudentApplicationForm {
@@ -27,36 +30,69 @@ public class StudentApplicationForm {
     public VBox buildView() {
         VBox form = new VBox(10);
 
+        form.setPadding(new Insets(24));
+
+        Label title = new Label("Scholarship Application");
+        title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
+        form.getChildren().add(title);
+
         Label nameLabel = new Label("Full name:");
         TextField nameField = new TextField();
         form.getChildren().addAll(nameLabel, nameField);
 
         Label StudentIDLabel = new Label("Student ID:");
         TextField StudentIDField = new TextField();
-        form.getChildren().addAll(StudentIDLabel, StudentIDField);
 
         Label NetID = new Label("Net ID:");
         TextField NetIDField = new TextField();
-        form.getChildren().addAll(NetID, NetIDField);
+
+        VBox studentIdGroup = new VBox(4, StudentIDLabel, StudentIDField);
+        VBox netIdGroup = new VBox(4, NetID, NetIDField);
+
+        HBox idRow = new HBox(16, studentIdGroup, netIdGroup);
+        HBox.setHgrow(studentIdGroup, Priority.ALWAYS);
+        HBox.setHgrow(netIdGroup, Priority.ALWAYS);
+
+        form.getChildren().add(idRow);
 
         Label MajorLabel = new Label("Major:");
         ComboBox<String> MajorCombo = new ComboBox<>();
         MajorCombo.getItems().addAll("Software Engineering", "Electrical Engineering");
-        form.getChildren().addAll(MajorLabel, MajorCombo);
+
 
         Label MinorLabel = new Label("Minor (optional):");
         ComboBox<String> MinorCombo = new ComboBox<>();
         MinorCombo.getItems().addAll("Mathematics", "Business Administration");
-        form.getChildren().addAll(MinorLabel, MinorCombo);
+
+        MajorCombo.setMaxWidth(Double.MAX_VALUE);
+        MinorCombo.setMaxWidth(Double.MAX_VALUE);
+
+        VBox majorGroup = new VBox(4, MajorLabel, MajorCombo);
+        VBox minorGroup = new VBox(4, MinorLabel, MinorCombo);
+
+        HBox degreeRow = new HBox(16, majorGroup, minorGroup);
+        HBox.setHgrow(majorGroup, Priority.ALWAYS);
+        HBox.setHgrow(minorGroup, Priority.ALWAYS);
+
+        Label academicHeading = new Label("Academic Information");
+        academicHeading.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+        form.getChildren().addAll(academicHeading, degreeRow);
 
         Label AcademicLabel = new Label("Academic achievements:");
         TextArea achievementsField = new TextArea();
         achievementsField.setPrefRowCount(3);
         form.getChildren().addAll(AcademicLabel, achievementsField);
+        achievementsField.setPromptText("Enter one achievement per line");
+
 
         Label StudentIncomeLabel = new Label("Student Income:");
         TextField incomeField = new TextField();
         incomeField.setPromptText("Whole dollars, e.g. 12000");
+        Label detailsHeading = new Label("Application Details");
+        detailsHeading.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+        form.getChildren().add(detailsHeading);
+
+        incomeField.setMaxWidth(220);
         form.getChildren().addAll(StudentIncomeLabel, incomeField);
 
         Label EssayResponseLabel = new Label("Essay Response:");
@@ -65,10 +101,15 @@ public class StudentApplicationForm {
         essayResponseField.setWrapText(true);
         form.getChildren().addAll(EssayResponseLabel, essayResponseField);
 
+        essayResponseField.setWrapText(true);
+
         ArrayList<File> attachedFiles = new ArrayList<>();
         VBox attachmentList = new VBox(4);
 
         Button attachButton = new Button("Attach documents");
+        Label documentsHeading = new Label("Supporting Documents");
+        documentsHeading.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+        form.getChildren().add(documentsHeading);
         form.getChildren().addAll(attachButton, attachmentList);
 
         attachButton.setOnAction(e -> {
@@ -88,6 +129,11 @@ public class StudentApplicationForm {
         Button submitButton = new Button("Submit application");
         Label messageLabel = new Label();
         form.getChildren().addAll(messageLabel, submitButton);
+        submitButton.setText("Submit Application");
+        submitButton.setStyle(
+                "-fx-background-color: #0C234B; -fx-text-fill: white; " +
+                        "-fx-font-weight: bold; -fx-padding: 10 18; -fx-background-radius: 6;"
+        );
 
         submitButton.setOnAction(e -> {
             String name = nameField.getText().trim();
