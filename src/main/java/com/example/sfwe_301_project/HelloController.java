@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -18,6 +19,13 @@ import javafx.scene.control.SplitPane;
 public class HelloController {
     @FXML
     private Button loginButton;
+
+    @FXML
+    private ToggleButton dashboardButton;
+
+    @FXML
+    private ToggleButton applicationButton;
+
 
     @FXML
     protected void onLoginButtonClick(ActionEvent event) throws IOException {
