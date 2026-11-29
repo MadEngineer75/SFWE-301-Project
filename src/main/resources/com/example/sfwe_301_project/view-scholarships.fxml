@@ -1,25 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<TitledPane alignment="CENTER" collapsible="false" prefHeight="400.0" prefWidth="600.0" text="Scholarship Minivers" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.sfwe_301_project.HelloController">
-   <content>
-      <SplitPane fx:id="studentContent" dividerPositions="0.20254010695187166" prefHeight="481.0" prefWidth="708.0">
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.sfwe_301_project.HelloController">
+   <center>
+      <SplitPane fx:id="studentContent" id="studentContent" dividerPositions="0.1947904869762174" prefHeight="481.0" prefWidth="708.0" stylesheets="@style.css" BorderPane.alignment="CENTER">
          <items>
-            <VBox maxWidth="-Infinity" prefHeight="374.0" prefWidth="134.0" stylesheets="@style.css">
+            <VBox focusTraversable="true" maxWidth="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="374.0" prefWidth="134.0" stylesheets="@style.css" SplitPane.resizableWithParent="false">
                <children>
                   <ToggleButton fx:id="dashboardButton" prefWidth="242.0" stylesheets="@style.css" text="Dashboard">
                      <toggleGroup>
                         <ToggleGroup fx:id="SideMenu" />
-                     </toggleGroup></ToggleButton>
+                     </toggleGroup>
+                  </ToggleButton>
                   <ToggleButton fx:id="scholarshipsButton" prefWidth="242.0" stylesheets="@style.css" text="Scholarships" toggleGroup="$SideMenu" />
                   <ToggleButton fx:id="applicationsButton" onAction="#onApplicationsButtonClick" prefWidth="242.0" styleClass="custom-button" stylesheets="@style.css" text="Applications" toggleGroup="$SideMenu" />
                   <ToggleButton fx:id="awardsButton" prefWidth="242.0" stylesheets="@style.css" text="Awards" toggleGroup="$SideMenu" />
                </children>
             </VBox>
-            <ListView />
+            <ListView fixedCellSize="0.0">
+               <cursor>
+                  <Cursor fx:constant="DEFAULT" />
+               </cursor>
+            </ListView>
          </items>
       </SplitPane>
-   </content>
-</TitledPane>
+   </center>
+   <top>
+      <Label text="Scholarship Miniverse" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+   </top>
+</BorderPane>
