@@ -72,8 +72,8 @@ public class ReviewApplication {
         List<ReviewApplication> applications = new ArrayList<>();
 
         applications.add(new ReviewApplication(
-                "Joseph Richardson",
-                "123456",
+                "Lebron James",
+                "232323",
                 "Software Engineering",
                 "Engineering Scholarship",
                 "This is my essay for the test Engineering Scholarship",
