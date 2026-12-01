@@ -19,6 +19,9 @@
                   <ToggleButton fx:id="scholarshipsButton" prefWidth="242.0" stylesheets="@style.css" text="Scholarships" toggleGroup="$SideMenu" />
                   <ToggleButton fx:id="applicationsButton" onAction="#onApplicationsButtonClick" prefWidth="242.0" styleClass="custom-button" stylesheets="@style.css" text="Applications" toggleGroup="$SideMenu" />
                   <ToggleButton fx:id="awardsButton" prefWidth="242.0" stylesheets="@style.css" text="Awards" toggleGroup="$SideMenu" />
+                  <ToggleButton text = "My Status" prefWidth="242.0" onAction="#onApplicationStatusClick" toggleGroup="$SideMenu" />
+                  <ToggleButton text = "Reviewer" prefWidth="242.0" onAction="#onReviewerClick" toggleGroup="$SideMenu" />
+                  <ToggleButton text = "Administrator" prefWidth="242.0" onAction="#onAdministratorCLick" toggleGroup="$SideMenu" />
                </children>
             </VBox>
             <ListView fixedCellSize="0.0">
