@@ -1,6 +1,7 @@
 package backend;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Scholarship {
     private String scholarshipName = "";
@@ -38,7 +39,9 @@ public class Scholarship {
 
         LocalDate now = LocalDate.now();
 
-        if (applicationStartDate.isBefore(now) && applicationEndDate.isAfter(now)) {
+        boolean isBefore = applicationStartDate.isBefore(now);
+        boolean isAfter = applicationEndDate.isAfter(now);
+        if (!now.isBefore(applicationStartDate) && !now.isAfter(applicationEndDate)) {
             this.scholarshipOpen = true;
         }
     }
@@ -75,32 +78,29 @@ public class Scholarship {
         this.organizationName = organizationName;
     }
 
-    public LocalDate getApplicationStartDate() {
-        return applicationStartDate;
+    public String getApplicationStartDate() {
+        return applicationStartDate.format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
     }
 
     public void setApplicationStartDate(LocalDate applicationStartDate) {
-        this.applicationStartDate = applicationStartDate;
-
         if (applicationEndDate != null) {
             LocalDate now = LocalDate.now();
 
-            if (applicationStartDate.isBefore(now) && applicationEndDate.isAfter(now)) {
+            if (!now.isBefore(applicationStartDate) && !now.isAfter(applicationEndDate)) {
                 this.scholarshipOpen = true;
             }
         }
     }
 
-    public LocalDate getApplicationEndDate() {
-        return applicationEndDate;
+    public String getApplicationEndDate() {
+
+        return applicationEndDate.format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
     }
 
     public void setApplicationEndDate(LocalDate applicationEndDate) {
-        this.applicationEndDate = applicationEndDate;
-
         if (applicationStartDate != null) {
             LocalDate now = LocalDate.now();
-            if (now.isBefore(applicationEndDate) && now.isAfter(applicationStartDate)) {
+            if (!now.isBefore(applicationStartDate) && !now.isAfter(applicationEndDate)) {
                 this.scholarshipOpen = true;
             }
         }

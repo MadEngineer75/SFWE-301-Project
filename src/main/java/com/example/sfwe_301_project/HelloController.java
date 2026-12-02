@@ -33,18 +33,33 @@ public class HelloController {
     @FXML
     private ToggleButton applicationButton;
 
+    private final ObservableList<Scholarship> scholarships = FXCollections.observableArrayList();
+    private final ListView<Scholarship> listView = new ListView<Scholarship>(scholarships);
+
+    {
+        Scholarship scholarship1 = new Scholarship("Scholarship 1", "$1000", "Description 1", "Org 1", LocalDate.now(), LocalDate.now().plusDays(10));
+        Scholarship scholarship2 = new Scholarship("Scholarship 2", "$2000", "Description 2", "Org 2", LocalDate.now().minusDays(30), LocalDate.now().plusDays(-5));
+        Scholarship scholarship3 = new Scholarship("Scholarship 3", "$3000", "Description 3", "Org 1", LocalDate.now().minusDays(90), LocalDate.now().plusDays(42));
+        Scholarship scholarship4 = new Scholarship("Scholarship 4", "$4000", "Description 4", "Org 3", LocalDate.now().minusDays(69), LocalDate.now().plusDays(88));
+        Scholarship scholarship5 = new Scholarship("Scholarship 5", "$2500", "Description 5", "Org 2", LocalDate.now().minusDays(-6), LocalDate.now().plusDays(55));
+        Scholarship scholarship6 = new Scholarship("Scholarship 6", "$9001", "Description 6", "Org 4", LocalDate.now().minusDays(46), LocalDate.now().plusDays(320));
+        Scholarship scholarship7 = new Scholarship("Scholarship 7", "$7000", "Description 7", "Org 5", LocalDate.now().minusDays(5), LocalDate.now().plusDays(36));
+        Scholarship scholarship8 = new Scholarship("Scholarship 8", "$8000", "Description 8", "Org 6", LocalDate.now().minusDays(27), LocalDate.now().plusDays(-1));
+
+        scholarships.add(scholarship1);
+        scholarships.add(scholarship2);
+        scholarships.add(scholarship3);
+        scholarships.add(scholarship4);
+        scholarships.add(scholarship5);
+        scholarships.add(scholarship6);
+        scholarships.add(scholarship7);
+        scholarships.add(scholarship8);
+        listView.setCellFactory(param -> new ScholarshipListCell());
+    }
+
 
     @FXML
     protected void onLoginButtonClick(ActionEvent event) throws IOException {
-        System.out.println("Login button clicked");
-        Scholarship scholarshihp1 = new Scholarship("Scholarship 1", "$1000", "Description 1", "Org 1", LocalDate.now(), LocalDate.now().plusDays(10));
-
-        ObservableList<Scholarship> scholarships = FXCollections.observableArrayList();
-        scholarships.add(scholarshihp1);
-
-        ListView<Scholarship> listView = new ListView<Scholarship>(scholarships);
-
-        listView.setCellFactory(param -> new ScholarshipListCell());
 
         // 1. Load the new FXML file
         Parent root = FXMLLoader.load(getClass().getResource("view-scholarships.fxml"));
@@ -60,6 +75,13 @@ public class HelloController {
         stage.setScene(scene);
         stage.sizeToScene();
         stage.show();
+    }
+
+    @FXML
+    private void onScholarshipsButtonClick(ActionEvent event) {
+
+        SplitPane content = (SplitPane) ((Node) event.getSource()).getScene().lookup("#studentContent");
+        content.getItems().set(1, listView);
     }
 
     @FXML
