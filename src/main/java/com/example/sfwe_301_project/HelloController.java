@@ -17,8 +17,13 @@ import java.io.IOException;
 import java.time.LocalDate;
 
 import frontend.StudentApplicationForm;
+import frontend.ReviewApplication;
+import frontend.ReviewerDashboard;
+import frontend.ApplicantStatusView;
+import java.util.List;
 
 public class HelloController {
+    private List<ReviewApplication> applications = ReviewApplication.testApplications(); //the test apps
     @FXML
     private Button loginButton;
 
@@ -62,5 +67,30 @@ public class HelloController {
         SplitPane content = (SplitPane) ((Node) event.getSource())
                 .getScene().lookup("#studentContent");
         content.getItems().set(1, new StudentApplicationForm().buildView());
+    }
+
+    @FXML
+    private void onApplicationStatusClick(ActionEvent event)    { //show student app status and any notifications
+        SplitPane content = (SplitPane) ((Node) event.getSource()).
+                getScene().lookup("#studentContent");
+        ApplicantStatusView dashboard = new ApplicantStatusView();
+        content.getItems().set(1, dashboard.showApplicantStatus(applications));
+    }
+
+    @FXML
+    private void onReviewerClick(ActionEvent event) { //shows hte apps so the reviewers can view and score them
+        SplitPane content = (SplitPane) ((Node) event.getSource()).
+                getScene().lookup("#studentContent");
+        ReviewerDashboard dashboard = new ReviewerDashboard();
+        content.getItems().set(1, dashboard.showAppReviews(applications, true));
+
+    }
+
+    @FXML
+    private void onAdministratorCLick(ActionEvent event)    { //its the same as the reviewer but the admin does not have access to make review inputs so false
+        SplitPane content = (SplitPane) ((Node) event.getSource()).
+                getScene().lookup("#studentContent");
+        ReviewerDashboard dashboard = new ReviewerDashboard();
+        content.getItems().set(1, dashboard.showAppReviews(applications, false));
     }
 }
