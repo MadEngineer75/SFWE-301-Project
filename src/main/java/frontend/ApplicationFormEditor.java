@@ -5,8 +5,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import java.util.ArrayList;
+import java.util.*;
 import backend.ApplicationFormDefinition;
+import backend.ApplicationFormRepository;
+
 
 public class ApplicationFormEditor {
 
@@ -17,6 +19,19 @@ public class ApplicationFormEditor {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+    private ApplicationFormDefinition existingForm;
+    private List<ReviewApplication> applications;
+
+    // constructor for when the create button is selected and the form is empty
+    public ApplicationFormEditor(List<ReviewApplication> applications) {
+        this.existingForm = null;
+        this.applications = applications;
+    }
+    // constructor for when the edit button is selected and form is not empty
+    public ApplicationFormEditor(ApplicationFormDefinition existingForm, List<ReviewApplication> applications) {
+        this.existingForm = existingForm;
+        this.applications = applications;
     }
 
     public VBox buildView() {
@@ -54,6 +69,18 @@ public class ApplicationFormEditor {
         // horizontal box for save/back buttons
         HBox editorButtonsBox = new HBox(8);
 
+        // if fields are filled in, we want to set the fields with the getters from ApplicationFormDefinition class
+        if(existingForm != null) {
+            formNameField.setText(existingForm.getFormName());
+            scholarshipTag.setValue(existingForm.getScholarshipName());
+            essayQuestion.setText(existingForm.getEssayQuestion());
+            ArrayList<String> documents = existingForm.getRequiredDocuments();
+
+            essayRequired.setSelected(documents.contains("Supplemental Essay"));
+            transcriptRequired.setSelected(documents.contains("Student's current academic transcript"));
+            letterRecommendationRequired.setSelected(documents.contains("Letter of recommendation"));
+        }
+
         // create save button, style it, instantiate event handler
         Button saveButton = new Button("Save Application Form");
         saveButton.setStyle("-fx-background-color: #0C234B; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 18; -fx-background-radius: 6;");
@@ -88,6 +115,34 @@ public class ApplicationFormEditor {
                 showWarning("Select at least one required document");
                 return;
             }
+            // list that stores selected required documents
+            ArrayList<String> requiredDocuments = new ArrayList<>();
+
+            if(essayIsRequired) {
+                requiredDocuments.add("Supplemental Essay");
+            }
+            if(transcriptIsRequired) {
+                requiredDocuments.add("Student's current academic transcript");
+            }
+            if(letterIsRequired) {
+                requiredDocuments.add("Letter of recommendation");
+            }
+
+            // to save, check if it exists, if so, create object, if not, set the fields using ApplicationFormDefinition setters and save to the repository class
+            if(existingForm == null) {
+                ApplicationFormDefinition newForm = new ApplicationFormDefinition(name, scholarshipName, essayPrompt, requiredDocuments);
+
+                ApplicationFormRepository.saveForm(newForm);
+            }
+            else {
+                existingForm.setFormName(name);
+                existingForm.setScholarshipName(scholarshipName);
+                existingForm.setEssayQuestion(essayPrompt);
+                existingForm.setRequiredDocuments(requiredDocuments);
+
+                ApplicationFormRepository.saveToFile();
+
+            }
         });
 
         // create back button, style it, instantiate event handler
@@ -96,9 +151,10 @@ public class ApplicationFormEditor {
         backButton.setOnAction(e -> {
 
             Scene currentScene = editor.getScene(); // retrieve scene currently displaying the editor
-            AdminDashboard newDash = new AdminDashboard(); //instantiate dashboard
+            AdminDashboard newDash = new AdminDashboard(applications); //instantiate dashboard
             VBox newPage = newDash.buildView(); // construct n retrieve the dashboard's graphical interface
-            currentScene.setRoot(newPage); // populates the newly constructed dash to where the editor used to be
+            SplitPane content = (SplitPane) currentScene.lookup("#studentContent");
+            content.getItems().set(1, newPage);// populates the newly constructed dash to where the editor used to be
 
         });
 
