@@ -58,7 +58,9 @@ public class ApplicationFormEditor {
         // dropdown combo box with the scholarship type
         Label scholarshipTagLabel = new Label("Scholarship type");
         ComboBox<String> scholarshipTag = new ComboBox<>();
-        scholarshipTag.getItems().addAll("Engineering Scholarship", "Financial Assistance Scholarship", "Academic Excellence Scholarship");
+        scholarshipTag.getItems().addAll(
+                "Scholarship 1", "Scholarship 2", "Scholarship 3", "Scholarship 4",
+                "Scholarship 5", "Scholarship 6", "Scholarship 7", "Scholarship 8");
 
         // text box for the essay question field
         Label essayQuestionLabel = new Label("Essay Question");

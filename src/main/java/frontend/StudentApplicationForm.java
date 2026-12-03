@@ -19,7 +19,10 @@ import javafx.geometry.Insets;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import backend.Scholarship;
-
+import backend.ApplicationFormDefinition;
+import backend.ApplicationFormRepository;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class StudentApplicationForm {
     private static final ArrayList<ScholarshipApplicationForm> submissions = new ArrayList<>();
@@ -97,7 +100,18 @@ public class StudentApplicationForm {
         incomeField.setMaxWidth(220);
         form.getChildren().addAll(StudentIncomeLabel, incomeField);
 
-        Label EssayResponseLabel = new Label("Essay Response:");
+        List<String> requiredDocuments = new ArrayList<>();
+        String essayPrompt = "Essay Response:";
+
+        for (ApplicationFormDefinition template : ApplicationFormRepository.getSavedForms()) {
+            if (scholarship.getScholarshipName().equals(template.getScholarshipName())) {
+                essayPrompt = template.getEssayQuestion();
+                requiredDocuments = template.getRequiredDocuments();
+            }
+        }
+
+        Label EssayResponseLabel = new Label(essayPrompt);
+        EssayResponseLabel.setWrapText(true);
         TextArea essayResponseField = new TextArea();
         essayResponseField.setPrefRowCount(5);
         essayResponseField.setWrapText(true);
@@ -112,6 +126,31 @@ public class StudentApplicationForm {
         Label documentsHeading = new Label("Supporting Documents");
         documentsHeading.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
         form.getChildren().add(documentsHeading);
+        Map<String, File> requiredUploads = new LinkedHashMap<>();
+
+        if (!requiredDocuments.isEmpty()) {
+            form.getChildren().add(new Label("Required documents:"));
+
+            for (String documentType : requiredDocuments) {
+                requiredUploads.put(documentType, null);
+
+                Button uploadButton = new Button("Attach " + documentType);
+                Label filename = new Label("No file selected");
+
+                uploadButton.setOnAction(event -> {
+                    FileChooser chooser = new FileChooser();
+                    chooser.setTitle("Select " + documentType);
+                    File file = chooser.showOpenDialog(uploadButton.getScene().getWindow());
+
+                    if (file != null) {
+                        requiredUploads.put(documentType, file);
+                        filename.setText(file.getName());
+                    }
+                });
+
+                form.getChildren().addAll(uploadButton, filename);
+            }
+        }
         form.getChildren().addAll(attachButton, attachmentList);
 
         attachButton.setOnAction(e -> {
@@ -179,7 +218,6 @@ public class StudentApplicationForm {
                     return;
                 }
             }
-
             String essay = essayResponseField.getText().trim();
             if (essay.isEmpty()) {
                 messageLabel.setText("Please enter essay response");
@@ -195,13 +233,24 @@ public class StudentApplicationForm {
                 }
             }
 
+            ArrayList<File> submittedFiles = new ArrayList<>(attachedFiles);
+
+            for (Map.Entry<String, File> upload : requiredUploads.entrySet()) {
+                if (upload.getValue() == null || !upload.getValue().isFile()) {
+                    messageLabel.setText("Please attach: " + upload.getKey());
+                    return;
+                }
+
+                submittedFiles.add(upload.getValue());
+            }
+
             Student student = new Student(name, studentId, netID, major, minor);
             ScholarshipApplicationForm application = new ScholarshipApplicationForm(student);
             application.setGoalDescription(essay);
             application.setAchievements(achievements);
             application.setStudentIncome(income);
 
-            application.setSupportingDocuments(attachedFiles);
+            application.setSupportingDocuments(submittedFiles);
 
             submissions.add(application);
 
@@ -216,7 +265,7 @@ public class StudentApplicationForm {
                     null
             );
 
-            reviewEntry.setSupportingDocuments(attachedFiles);
+            reviewEntry.setSupportingDocuments(submittedFiles);
             applications.add(reviewEntry);
 
             messageLabel.setText("Application submitted");

@@ -86,7 +86,12 @@ public class HelloController {
             Button backButton = new Button("Back to Scholarships");
             backButton.setOnAction(e -> content.getItems().set(1, listView));
 
-            VBox details = new VBox(12, title, award, deadline, applyButton, backButton);
+            Label sponsor = new Label("Sponsor: " + selected.getOrganizationName());
+            Label description = new Label(selected.getScholarshipDescription());
+            description.setWrapText(true);
+
+            VBox details = new VBox(12, title, sponsor, award, deadline,
+                    description, applyButton, backButton);
             details.setStyle("-fx-padding: 20;");
             content.getItems().set(1, details);
         });
