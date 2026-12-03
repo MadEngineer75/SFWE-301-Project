@@ -44,8 +44,18 @@ public class HelloController {
     private final ListView<Scholarship> listView = new ListView<Scholarship>(scholarships);
 
     {
-        Scholarship scholarship1 = new Scholarship("Scholarship 1", "$1000", "Description 1", "Org 1", LocalDate.now(), LocalDate.now().plusDays(10));
-        Scholarship scholarship2 = new Scholarship("Scholarship 2", "$2000", "Description 2", "Org 2", LocalDate.now().minusDays(30), LocalDate.now().plusDays(-5));
+        Scholarship scholarship1 = new Scholarship(
+                "Engineering Student Success Award", "$1,500",
+                "Supports engineering students who use their coursework or projects "
+                        + "to solve a problem in their community.",
+                "Engineering Alumni Fund",
+                LocalDate.now().minusDays(7), LocalDate.now().plusDays(14));
+
+        Scholarship scholarship2 = new Scholarship(
+                "First-Generation Engineering Award", "$1,000",
+                "Supports first-generation students pursuing an engineering degree.",
+                "First-Generation Student Fund",
+                LocalDate.now().minusDays(30), LocalDate.now().minusDays(5));
         Scholarship scholarship3 = new Scholarship("Scholarship 3", "$3000", "Description 3", "Org 1", LocalDate.now().minusDays(90), LocalDate.now().plusDays(42));
         Scholarship scholarship4 = new Scholarship("Scholarship 4", "$4000", "Description 4", "Org 3", LocalDate.now().minusDays(69), LocalDate.now().plusDays(88));
         Scholarship scholarship5 = new Scholarship("Scholarship 5", "$2500", "Description 5", "Org 2", LocalDate.now().minusDays(-6), LocalDate.now().plusDays(55));

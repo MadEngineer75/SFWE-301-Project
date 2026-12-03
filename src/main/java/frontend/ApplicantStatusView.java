@@ -18,7 +18,7 @@ public class ApplicantStatusView {//for the applicant to see
 
         for (int i=0; i < applications.size();++i)  {
             ReviewApplication application= applications.get(i);
-            Label scholarshipLabel = new Label("SCholarship: " + application.getScholarshipName());
+            Label scholarshipLabel = new Label("Scholarship: " + application.getScholarshipName());
             Label statusLabel = new Label("Status: " + application.getStatus());
 
             applicationBox.getChildren().addAll(scholarshipLabel,statusLabel);

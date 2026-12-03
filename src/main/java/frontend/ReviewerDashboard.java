@@ -102,7 +102,7 @@ public class ReviewerDashboard {
                     documentsBox.getChildren().add(link);
                 }
             }
-            scholarshipLabel.setText("SCholarship: " + selected.getScholarshipName()); //shows the name of the scholarship
+            scholarshipLabel.setText("Scholarship: " + selected.getScholarshipName()); //shows the name of the scholarship
             studentLabel.setText("Student: " + selected.getStudentName() //shows the student with their id number adn major
                     + " | ID: " + selected.getStudentId()
                     + " | Major: " + selected.getMajor());

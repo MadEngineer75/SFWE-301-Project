@@ -83,25 +83,15 @@ public class ReviewApplication {
         List<ReviewApplication> applications = new ArrayList<>();
 
         applications.add(new ReviewApplication(
-                "Lebron James",
-                "232323",
+                "Jordan Rivera",
+                "10000001",
                 "Software Engineering",
-                "Engineering Scholarship",
-                "This is my essay for the test Engineering Scholarship",
+                "Engineering Student Success Award",
+                "I helped build a soil moisture monitor for our campus garden. "
+                        + "I wrote the code that reads the sensor and tested it in wet and dry soil.",
                 "Submitted",
-                "November 1, 2027",
+                "See scholarship listing",
                 null
-        ));
-
-        applications.add(new ReviewApplication(
-                "Lebron James",
-                "232323",
-                "Chemical Engineering",
-                "Overall Scholarship",
-                "I am Lebron James and want a scholarship. Just a kid from Akron",
-                "Under Review",
-                "March 23, 2027",
-                3
         ));
 
         return applications;
