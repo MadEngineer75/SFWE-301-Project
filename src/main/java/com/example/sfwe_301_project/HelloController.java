@@ -89,7 +89,7 @@ public class HelloController {
     private void onApplicationsButtonClick(ActionEvent event) {
         SplitPane content = (SplitPane) ((Node) event.getSource())
                 .getScene().lookup("#studentContent");
-        content.getItems().set(1, new StudentApplicationForm().buildView());
+        content.getItems().set(1, new StudentApplicationForm().buildView(applications));
     }
 
     @FXML

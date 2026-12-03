@@ -27,7 +27,7 @@ public class StudentApplicationForm {
         return new ArrayList<>(submissions);
     }
 
-    public VBox buildView() {
+    public VBox buildView(List<ReviewApplication> applications) {
         VBox form = new VBox(10);
 
         form.setPadding(new Insets(24));
@@ -45,6 +45,7 @@ public class StudentApplicationForm {
 
         Label NetID = new Label("Net ID:");
         TextField NetIDField = new TextField();
+
 
         VBox studentIdGroup = new VBox(4, StudentIDLabel, StudentIDField);
         VBox netIdGroup = new VBox(4, NetID, NetIDField);
@@ -202,6 +203,20 @@ public class StudentApplicationForm {
             application.setSupportingDocuments(attachedFiles);
 
             submissions.add(application);
+
+            ReviewApplication reviewEntry = new ReviewApplication(
+                    name,
+                    String.valueOf(studentId),
+                    major,
+                    "General Application",
+                    essay,
+                    "Submitted",
+                    "Not specified",
+                    null
+            );
+
+            reviewEntry.setSupportingDocuments(attachedFiles);
+            applications.add(reviewEntry);
 
             messageLabel.setText("Application submitted");
         });

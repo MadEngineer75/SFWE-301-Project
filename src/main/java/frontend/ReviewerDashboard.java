@@ -6,6 +6,9 @@ import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import java.util.List;
+import java.io.File;
+import java.awt.Desktop;
+import java.io.IOException;
 
 
 public class ReviewerDashboard {
@@ -35,6 +38,7 @@ public class ReviewerDashboard {
         Label statusLabel = new Label();
         Label scoreLabel = new Label();
         Label commentLabel = new Label();
+        VBox documentsBox = new VBox(4);
         studentLabel.setWrapText(true);
         commentLabel.setWrapText(true);
 
@@ -61,15 +65,42 @@ public class ReviewerDashboard {
                 new Label("Essay Response:"),
                 essayArea,
                 scoreLabel,
-                commentLabel
+                commentLabel,
+                new Label("Supporting Documents:"),
+                documentsBox
         );
         details.setPrefWidth(600);
 
         //get the data for the current selected app
         applicationList.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, selected) ->  {
             //used listener instead of a button. This updates the infromation when a new app is chosen by the user
-            if (selected == null)   { //if its empty just return
+            documentsBox.getChildren().clear();
+
+            if (selected == null) {
                 return;
+            }
+
+            List<File> documents = selected.getSupportingDocuments();
+
+            if (documents.isEmpty()) {
+                documentsBox.getChildren().add(new Label("No attachments"));
+            } else {
+                for (File document : documents) {
+                    Hyperlink link = new Hyperlink(document.getName());
+
+                    link.setOnAction(event -> {
+                        try {
+                            Desktop.getDesktop().open(document);
+                        } catch (IOException | IllegalArgumentException | UnsupportedOperationException ex) {
+                            new Alert(Alert.AlertType.ERROR,
+                                    "Could not open " + document.getName()
+                                            + ". Check that the file still exists and has a default viewer.")
+                                    .showAndWait();
+                        }
+                    });
+
+                    documentsBox.getChildren().add(link);
+                }
             }
             scholarshipLabel.setText("SCholarship: " + selected.getScholarshipName()); //shows the name of the scholarship
             studentLabel.setText("Student: " + selected.getStudentName() //shows the student with their id number adn major

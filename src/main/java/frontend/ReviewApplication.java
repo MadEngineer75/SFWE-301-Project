@@ -2,8 +2,19 @@ package frontend;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.File;
 
 public class ReviewApplication {
+
+    private List<File> supportingDocuments = new ArrayList<>();
+
+    public void setSupportingDocuments(List<File> documents) {
+        supportingDocuments = new ArrayList<>(documents);
+    }
+
+    public List<File> getSupportingDocuments() {
+        return new ArrayList<>(supportingDocuments);
+    }
 
     private String studentName;
     private String studentId;
