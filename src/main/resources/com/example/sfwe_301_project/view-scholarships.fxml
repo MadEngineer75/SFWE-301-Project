@@ -11,12 +11,10 @@
          <items>
             <VBox focusTraversable="true" maxWidth="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="374.0" prefWidth="134.0" stylesheets="@style.css" SplitPane.resizableWithParent="false">
                <children>
-                  <ToggleButton fx:id="dashboardButton" prefWidth="242.0" stylesheets="@style.css" text="Dashboard">
+                  <ToggleButton fx:id="scholarshipsButton" onAction="#onScholarshipsButtonClick" prefWidth="242.0" selected="true" stylesheets="@style.css" text="Scholarships">
                      <toggleGroup>
                         <ToggleGroup fx:id="SideMenu" />
-                     </toggleGroup>
-                  </ToggleButton>
-                  <ToggleButton fx:id="scholarshipsButton" onAction="#onScholarshipsButtonClick" prefWidth="242.0" selected="true" stylesheets="@style.css" text="Scholarships" toggleGroup="$SideMenu" />
+                     </toggleGroup></ToggleButton>
                   <ToggleButton fx:id="applicationsButton" onAction="#onApplicationsButtonClick" prefWidth="242.0" styleClass="custom-button" stylesheets="@style.css" text="Applications" toggleGroup="$SideMenu" />
                   <ToggleButton onAction="#onApplicationStatusClick" prefWidth="242.0" text="My Status" toggleGroup="$SideMenu" />
                   <ToggleButton onAction="#onReviewerClick" prefWidth="242.0" text="Reviewer" toggleGroup="$SideMenu" />
