@@ -38,7 +38,10 @@ public class MiniverseController {
     private ToggleButton dashboardButton;
 
     @FXML
-    private ToggleButton applicationButton;
+    private ToggleButton applicationsButton;
+
+    @FXML
+    private ToggleButton scholarshipsButton;
 
     private final ObservableList<Scholarship> scholarships = FXCollections.observableArrayList();
     private final ListView<Scholarship> listView = new ListView<Scholarship>(scholarships);
@@ -90,11 +93,17 @@ public class MiniverseController {
 
             Button applyButton = new Button("Apply");
             applyButton.setDisable(!isApplicationOpen(selected));
-            applyButton.setOnAction(e -> content.getItems().set(1,
-                    new StudentApplicationForm().buildView(applications, selected)));
+            applyButton.setOnAction(e -> {
+                content.getItems().set(1,
+                        new StudentApplicationForm().buildView(applications, selected));
+                applicationsButton.setSelected(true);
+            });
 
             Button backButton = new Button("Back to Scholarships");
-            backButton.setOnAction(e -> content.getItems().set(1, listView));
+            backButton.setOnAction(e -> {
+                content.getItems().set(1, listView);
+                scholarshipsButton.setSelected(true);
+            });
 
             Label sponsor = new Label("Sponsor: " + selected.getOrganizationName());
             Label description = new Label(selected.getScholarshipDescription());
