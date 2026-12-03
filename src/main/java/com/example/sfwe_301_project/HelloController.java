@@ -25,6 +25,11 @@ import java.util.List;
 import javafx.scene.layout.VBox;
 
 public class HelloController {
+
+    private boolean isApplicationOpen(Scholarship scholarship) {
+        return "Open".equals(scholarship.isScholarshipOpoen());
+    }
+
     private List<ReviewApplication> applications = ReviewApplication.testApplications(); //the test apps
     @FXML
     private Button loginButton;
@@ -74,6 +79,7 @@ public class HelloController {
             Label deadline = new Label("Deadline: " + selected.getApplicationEndDate());
 
             Button applyButton = new Button("Apply");
+            applyButton.setDisable(!isApplicationOpen(selected));
             applyButton.setOnAction(e -> content.getItems().set(1,
                     new StudentApplicationForm().buildView(applications, selected)));
 
@@ -122,6 +128,13 @@ public class HelloController {
 
         if (selected == null) {
             new Alert(Alert.AlertType.INFORMATION, "Select a scholarship first.")
+                    .showAndWait();
+            return;
+        }
+
+        if (!isApplicationOpen(selected)) {
+            new Alert(Alert.AlertType.INFORMATION,
+                    "This scholarship is not accepting applications right now.")
                     .showAndWait();
             return;
         }
