@@ -24,7 +24,7 @@ import frontend.ApplicantStatusView;
 import java.util.List;
 import javafx.scene.layout.VBox;
 
-public class HelloController {
+public class MiniverseController {
 
     private boolean isApplicationOpen(Scholarship scholarship) {
         return "Open".equals(scholarship.isScholarshipOpoen());
@@ -113,7 +113,7 @@ public class HelloController {
         // 1. Load the new FXML file
         FXMLLoader loader = new FXMLLoader(getClass().getResource("view-scholarships.fxml"));
         Parent root = loader.load();
-        HelloController scholarshipController = loader.getController();
+        MiniverseController scholarshipController = loader.getController();
 
         // 2. Get the current Stage from the event source
         Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();

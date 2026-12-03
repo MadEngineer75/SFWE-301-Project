@@ -60,7 +60,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.example.sfwe_301_project/com.example.sfwe_301_project.HelloApplication
+                            <mainClass>com.example.sfwe_301_project/com.example.sfwe_301_project.MiniverseApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

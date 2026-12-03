@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.sfwe_301_project.HelloController">
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.sfwe_301_project.MiniverseController">
    <center>
       <SplitPane id="studentContent" fx:id="studentContent" dividerPositions="0.1947904869762174" prefHeight="481.0" prefWidth="708.0" stylesheets="@style.css" BorderPane.alignment="CENTER">
          <items>
@@ -16,9 +16,8 @@
                         <ToggleGroup fx:id="SideMenu" />
                      </toggleGroup>
                   </ToggleButton>
-                  <ToggleButton fx:id="scholarshipsButton" onAction="#onScholarshipsButtonClick" prefWidth="242.0" stylesheets="@style.css" text="Scholarships" toggleGroup="$SideMenu" />
+                  <ToggleButton fx:id="scholarshipsButton" onAction="#onScholarshipsButtonClick" prefWidth="242.0" selected="true" stylesheets="@style.css" text="Scholarships" toggleGroup="$SideMenu" />
                   <ToggleButton fx:id="applicationsButton" onAction="#onApplicationsButtonClick" prefWidth="242.0" styleClass="custom-button" stylesheets="@style.css" text="Applications" toggleGroup="$SideMenu" />
-                  <ToggleButton fx:id="awardsButton" prefWidth="242.0" stylesheets="@style.css" text="Awards" toggleGroup="$SideMenu" />
                   <ToggleButton onAction="#onApplicationStatusClick" prefWidth="242.0" text="My Status" toggleGroup="$SideMenu" />
                   <ToggleButton onAction="#onReviewerClick" prefWidth="242.0" text="Reviewer" toggleGroup="$SideMenu" />
                   <ToggleButton onAction="#onAdministratorCLick" prefWidth="242.0" text="Administrator" toggleGroup="$SideMenu" />

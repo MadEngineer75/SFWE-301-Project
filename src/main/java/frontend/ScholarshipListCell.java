@@ -36,7 +36,7 @@ public class ScholarshipListCell extends ListCell<Scholarship> {
     public ScholarshipListCell() {
         super();
 
-        scholarshipTitle.setFont(Font.font(appFont, FontWeight.BOLD, 20));
+        scholarshipTitle.setFont(Font.font(appFont, FontWeight.BOLD, 18));
         scholarshipTitle.setStyle("-fx-text-fill: black");
 
         scholarshipAmountCol = new VBox(scholarshipAmountLabel, scholarshipAmount);
