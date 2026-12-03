@@ -22,6 +22,7 @@ import frontend.ReviewApplication;
 import frontend.ReviewerDashboard;
 import frontend.ApplicantStatusView;
 import java.util.List;
+import javafx.scene.layout.VBox;
 
 public class HelloController {
     private List<ReviewApplication> applications = ReviewApplication.testApplications(); //the test apps
@@ -56,14 +57,42 @@ public class HelloController {
         scholarships.add(scholarship7);
         scholarships.add(scholarship8);
         listView.setCellFactory(param -> new ScholarshipListCell());
-    }
 
+        listView.setOnMouseClicked(event -> {
+            Scholarship selected = listView.getSelectionModel().getSelectedItem();
+
+            if (event.getClickCount() != 2 || selected == null) {
+                return;
+            }
+
+            SplitPane content = (SplitPane) listView.getScene().lookup("#studentContent");
+
+            Label title = new Label(selected.getScholarshipName());
+            title.setStyle("-fx-font-size: 22px; -fx-font-weight: bold;");
+
+            Label award = new Label("Award: " + selected.getScholarshipAward());
+            Label deadline = new Label("Deadline: " + selected.getApplicationEndDate());
+
+            Button applyButton = new Button("Apply");
+            applyButton.setOnAction(e -> content.getItems().set(1,
+                    new StudentApplicationForm().buildView(applications, selected)));
+
+            Button backButton = new Button("Back to Scholarships");
+            backButton.setOnAction(e -> content.getItems().set(1, listView));
+
+            VBox details = new VBox(12, title, award, deadline, applyButton, backButton);
+            details.setStyle("-fx-padding: 20;");
+            content.getItems().set(1, details);
+        });
+    }
 
     @FXML
     protected void onLoginButtonClick(ActionEvent event) throws IOException {
 
         // 1. Load the new FXML file
-        Parent root = FXMLLoader.load(getClass().getResource("view-scholarships.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("view-scholarships.fxml"));
+        Parent root = loader.load();
+        HelloController scholarshipController = loader.getController();
 
         // 2. Get the current Stage from the event source
         Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
@@ -72,7 +101,7 @@ public class HelloController {
         Scene scene = new Scene(root, 850, 650);
 
         SplitPane studentContentPane = (SplitPane) scene.lookup("#studentContent");
-        studentContentPane.getItems().set(1, listView);
+        studentContentPane.getItems().set(1, scholarshipController.listView);
         stage.setScene(scene);
         stage.sizeToScene();
         stage.show();
