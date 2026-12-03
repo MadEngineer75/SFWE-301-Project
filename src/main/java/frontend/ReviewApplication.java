@@ -97,7 +97,7 @@ public class ReviewApplication {
                 null
         ));
 
-        applications.add(new ReviewApplication(
+        ReviewApplication reviewedApplication = new ReviewApplication(
                 "Jordan Rivera",
                 "10000001",
                 "Software Engineering",
@@ -105,8 +105,13 @@ public class ReviewApplication {
                 "I helped build a website that connects first-year students with peer mentors.",
                 "Under Review",
                 "See scholarship listing",
-                null
-        ));
+                3
+        );
+
+        reviewedApplication.setComments(
+                "Clear project idea. I’d like to hear more about the applicant’s role."
+        );
+        applications.add(reviewedApplication);
 
         return applications;
     }
