@@ -1,0 +1,32 @@
+.custom-button {;
+    -fx-text-fill: black;
+    -fx-background-color: transparent;
+}
+
+.custom-button:hover {
+    -fx-background-color: #dddddd;
+    -fx-cursor: hand;
+}
+
+.custom-button:pressed {
+    -fx-background-color: #dddddd;
+}
+
+.toggle-button {;
+    -fx-text-fill: black;
+    -fx-background-color: transparent;
+}
+
+.toggle-button:hover {
+    -fx-background-color: #dddddd;
+}
+
+.toggle-button:selected {
+    -fx-background-color: #cccccc;
+    -fx-text-fill: black;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-cursor: default;
+    -fx-mouse-transparent: true;
+}
