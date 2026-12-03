@@ -12,10 +12,18 @@ import backend.ApplicationFormRepository;
 
 public class ApplicationFormEditor {
 
-    // reusable alert window
+    // reusable alert window for input fields
     private void showWarning(String message) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("Invalid Input");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+    // alert for success saves
+    private void showSuccess(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Success");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
@@ -130,9 +138,12 @@ public class ApplicationFormEditor {
 
             // to save, check if it exists, if so, create object, if not, set the fields using ApplicationFormDefinition setters and save to the repository class
             if(existingForm == null) {
+                // create and save new form
                 ApplicationFormDefinition newForm = new ApplicationFormDefinition(name, scholarshipName, essayPrompt, requiredDocuments);
-
                 ApplicationFormRepository.saveForm(newForm);
+
+                // pop-up window in accordance with LLR-16
+                showSuccess("Application form successfully created.");
             }
             else {
                 existingForm.setFormName(name);
@@ -142,6 +153,8 @@ public class ApplicationFormEditor {
 
                 ApplicationFormRepository.saveToFile();
 
+                // pop-up window in accordance with LLR-16
+                showSuccess("Application form successfully updated.");
             }
         });
 
