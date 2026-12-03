@@ -56,6 +56,9 @@ public class ReviewApplication {
     public String getStatus() {
         return status;
     }
+    public void setStatus(String status) {
+        this.status = status;
+    }
     public String getDeadline() {
         return deadline;
     }
@@ -90,6 +93,17 @@ public class ReviewApplication {
                 "I helped build a soil moisture monitor for our campus garden. "
                         + "I wrote the code that reads the sensor and tested it in wet and dry soil.",
                 "Submitted",
+                "See scholarship listing",
+                null
+        ));
+
+        applications.add(new ReviewApplication(
+                "Jordan Rivera",
+                "10000001",
+                "Software Engineering",
+                "First-Generation Engineering Award",
+                "I helped build a website that connects first-year students with peer mentors.",
+                "Under Review",
                 "See scholarship listing",
                 null
         ));

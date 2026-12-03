@@ -162,6 +162,11 @@ public class ReviewerDashboard {
                 }
                 selected.setScore(newScore);
                 selected.setComments(commentField.getText());
+                if ("Submitted".equals(selected.getStatus())) {
+                    selected.setStatus("Under Review");
+                }
+
+                statusLabel.setText("Status: " + selected.getStatus());
 
                 if (selected.getScore() == null) {
                     scoreLabel.setText("No score currently");
