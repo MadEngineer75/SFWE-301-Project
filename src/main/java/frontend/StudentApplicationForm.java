@@ -18,6 +18,7 @@ import javafx.scene.layout.Priority;
 import javafx.geometry.Insets;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import backend.Scholarship;
 
 
 public class StudentApplicationForm {
@@ -27,12 +28,12 @@ public class StudentApplicationForm {
         return new ArrayList<>(submissions);
     }
 
-    public VBox buildView(List<ReviewApplication> applications) {
+    public VBox buildView(List<ReviewApplication> applications, Scholarship scholarship) {
         VBox form = new VBox(10);
 
         form.setPadding(new Insets(24));
 
-        Label title = new Label("Scholarship Application");
+        Label title = new Label("Apply for " + scholarship.getScholarshipName());
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
         form.getChildren().add(title);
 
@@ -208,10 +209,10 @@ public class StudentApplicationForm {
                     name,
                     String.valueOf(studentId),
                     major,
-                    "General Application",
+                    scholarship.getScholarshipName(),
                     essay,
                     "Submitted",
-                    "Not specified",
+                    scholarship.getApplicationEndDate().toString(),
                     null
             );
 

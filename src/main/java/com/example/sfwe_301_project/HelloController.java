@@ -89,7 +89,16 @@ public class HelloController {
     private void onApplicationsButtonClick(ActionEvent event) {
         SplitPane content = (SplitPane) ((Node) event.getSource())
                 .getScene().lookup("#studentContent");
-        content.getItems().set(1, new StudentApplicationForm().buildView(applications));
+        Scholarship selected = listView.getSelectionModel().getSelectedItem();
+
+        if (selected == null) {
+            new Alert(Alert.AlertType.INFORMATION, "Select a scholarship first.")
+                    .showAndWait();
+            return;
+        }
+
+        content.getItems().set(1,
+                new StudentApplicationForm().buildView(applications, selected));
     }
 
     @FXML
