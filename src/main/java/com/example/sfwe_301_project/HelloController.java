@@ -2,6 +2,7 @@ package com.example.sfwe_301_project;
 
 import backend.Scholarship;
 import frontend.ScholarshipListCell;
+import frontend.AdminDashboard;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -112,7 +113,6 @@ public class HelloController {
     private void onAdministratorCLick(ActionEvent event)    { //its the same as the reviewer but the admin does not have access to make review inputs so false
         SplitPane content = (SplitPane) ((Node) event.getSource()).
                 getScene().lookup("#studentContent");
-        ReviewerDashboard dashboard = new ReviewerDashboard();
-        content.getItems().set(1, dashboard.showAppReviews(applications, false));
+        content.getItems().set(1, new AdminDashboard(applications).buildView());
     }
 }
